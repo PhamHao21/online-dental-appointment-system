@@ -1,0 +1,9 @@
+-- DROP TABLE IF EXISTS Users, DichVu, LichHen, NhaSi, LichTrucNhaSi, GoiCombo, LoaiRang, ChuanDoanGoiY, BangGia, TinhTrangRang CASCADE;
+
+-- DROP TABLE IF EXISTS banggia CASCADE;
+
+-- ALTER TABLE Users DROP CONSTRAINT CHK_USER_MEMBER;
+
+-- ALTER TABLE Users DROP COLUMN member;
+
+-- ALTER TABLE BangGia DROP CONSTRAINT IF EXISTS FK_BANGGIA_DICHVU;

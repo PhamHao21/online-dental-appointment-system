@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+* {
+  /* margin: 0; */
+  /* padding: 0; */
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Roboto" sans-serif;
+}
+
+h1,
+h2,
+h3,
+.poppins {
+  font-family: "Poppins" sans-serif;
+}
+
+span {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+.bgGrid {
+  background-size: 40px;
+  background-image: linear-gradient(to right, grey 1px, transparent 1px),
+    linear-gradient(to bottom, grey 1px, transparent 1px);
+}
+
+button,
+.button,
+.linknav {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  font-family: inherit;
+  /* background-color: white; */
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+.linknav:hover {
+  border-color: #646cff;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.btn-datlich {
+  color: #646cff;
+  border-color: #646cff;
+  /* font-size: 18px; */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+  font-weight: bold;
+  padding: 0.7em 2em;
+  border: 3px solid #646cff;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.1);
+  /* color: #FF0072; */
+  text-decoration: none;
+  transition: 0.3s ease all;
+  z-index: 1;
+}
+
+.btn-datlich:before {
+  transition: 0.5s all ease;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  right: 50%;
+  bottom: 0;
+  opacity: 0;
+  content: "";
+  background-color: #646cff;
+  z-index: -1;
+}
+
+.btn-datlich:hover,
+.btn-datlich:focus {
+  color: white;
+}
+
+.btn-datlich:hover:before,
+.btn-datlich:focus:before {
+  transition: 0.5s all ease;
+  left: 0;
+  right: 0;
+  opacity: 1;
+}
+
+.btn-datlich:active {
+  transform: scale(0.9);
+}
+
+/* .btn-datlich:hover {
+  background: #7c86ff;
+  color: white;
+} */
+
+.dropMenu {
+  /* display: flex; */
+  flex-wrap: wrap;
+  /* gap: 3.5rem; */
+  position: absolute;
+  border-radius: 10px;
+  top: 3rem;
+  left: 0;
+  display: none;
+  padding: 20px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  /* border: 1px solid rgb(255, 255, 255); */
+  width: 370px;
+  height: auto;
+  margin-left: -8rem;
+  column-count: 2;
+  column-gap: 3.5rem;
+}
+
+.dropMenu li {
+  /* width: calc(50% - 1.75rem); */
+  /* width: 90%; */
+  text-align: left;
+}
+
+.dropMenu li a {
+  display: block;
+  width: 90%;
+  padding: 6px 0;
+  border-bottom: 1px solid #ccc;
+  color: #000000;
+  text-decoration: none;
+  font-family: "Roboto", sans-serif;
+}
+
+.dropMenu li a:hover {
+  border-bottom: 1px solid #7c86ff;
+  color: #7c86ff;
+}
+
+.dropdown:hover .dropMenu {
+  display: block;
+}
