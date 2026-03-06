@@ -10,12 +10,10 @@
 
   $: chuanDoan = $chuanDoanStore;
 
-  // Load danh sách loại răng khi popup mở
   onMount(async () => {
     await loadLoaiRang();
   });
 
-  //Hàm load
   async function loadLoaiRang() {
     try {
       loading = true;
@@ -59,7 +57,6 @@
     }
   }
 
-  //Xử lý bước
   function selectLoaiRang(id) {
     chuanDoanStore.update(s => ({
       ...s,
@@ -120,7 +117,6 @@
       </div>
     {/if}
 
-    <!-- STEP 1: Chọn loại răng -->
     {#if chuanDoan.step === 1}
       <h2 class="text-2xl font-bold text-center mb-6 text-indigo-400">Chọn loại răng</h2>
       {#if loading}
@@ -139,7 +135,6 @@
         </div>
       {/if}
 
-    <!-- STEP 2: Chọn tình trạng -->
     {:else if chuanDoan.step === 2}
       <h2 class="text-2xl font-bold text-center mb-6 text-indigo-400">Chọn tình trạng</h2>
       <p class="text-sm text-gray-600 mb-4">Có thể chọn nhiều tình trạng</p>
@@ -173,7 +168,6 @@
         </button>
       </div>
 
-    <!-- STEP 3: Kết quả chẩn đoán -->
     {:else if chuanDoan.step === 3}
       <h2 class="text-2xl font-bold text-center mb-6 text-indigo-400">Gợi ý chẩn đoán</h2>
       {#if loading}

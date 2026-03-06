@@ -5,7 +5,6 @@ import {
   text,
   numeric,
   timestamp,
-  date,
 } from "drizzle-orm/pg-core";
 
 /* ------------------- USERS ------------------- */
@@ -17,7 +16,7 @@ export const Users = pgTable("users", {
   role: text("role").default("user"),
 });
 
-/* ------------------- DICHVU ------------------- */
+/* ------------------- DICH-VU ------------------- */
 export const DichVu = pgTable("dichvu", {
   dichvuid: serial("dichvuid").primaryKey(),
   tendichvu: text("tendichvu").notNull(),
@@ -26,7 +25,7 @@ export const DichVu = pgTable("dichvu", {
   imgurl: text("imgurl"),
 });
 
-/* ------------------- NHASI ------------------- */
+/* ------------------- NHA-SI ------------------- */
 export const NhaSi = pgTable("nhasi", {
   nhasiid: serial("nhasiid").primaryKey(),
   tennhasi: text("tennhasi").notNull(),
@@ -36,7 +35,7 @@ export const NhaSi = pgTable("nhasi", {
   email: text("email"),
 });
 
-/* ------------------- LICH HEN ------------------- */
+/* ------------------- LICH-HEN ------------------- */
 export const LichHen = pgTable("lichhen", {
   lichhenid: serial("lichhenid").primaryKey(),
   id: text("id").references(() => Users.id, { onDelete: "cascade" }),
@@ -50,7 +49,7 @@ export const LichHen = pgTable("lichhen", {
   trangthai: text("trangthai").default("cho_xac_nhan"),
 });
 
-/* ------------------- LICHTRUC NHASI ------------------- */
+/* ------------------- LICHTRUC-NHASI ------------------- */
 export const LichTrucNhaSi = pgTable("lichtrucnhasi", {
   lichtrucid: serial("lichtrucid").primaryKey(),
   nhasiid: integer("nhasiid")
@@ -60,7 +59,7 @@ export const LichTrucNhaSi = pgTable("lichtrucnhasi", {
   thoigianend: timestamp("thoigianend").notNull(),
 });
 
-/* ------------------- BANG GIA ------------------- */
+/* ------------------- BANG-GIA ------------------- */
 export const BangGia = pgTable("banggia", {
   idbanggia: serial("idbanggia").primaryKey(),
   dichvuid: integer("dichvuid")
@@ -70,14 +69,14 @@ export const BangGia = pgTable("banggia", {
   ghichu: text("ghichu"),
 });
 
-/* ------------------- LOAI RANG ------------------- */
+/* ------------------- LOAI-RANG ------------------- */
 export const LoaiRang = pgTable("loairang", {
   loairangid: serial("loairangid").primaryKey(),
   tenloai: text("tenloai").notNull(),
   mota: text("mota"),
 });
 
-/* ------------------- TINH TRANG RANG ------------------- */
+/* ------------------- TINH-TRANG-RANG ------------------- */
 export const TinhTrangRang = pgTable("tinhtrangrang", {
   tinhtrangid: serial("tinhtrangid").primaryKey(),
   loairangid: integer("loairangid")
@@ -87,7 +86,7 @@ export const TinhTrangRang = pgTable("tinhtrangrang", {
   mota: text("mota"),
 });
 
-/* ------------------- CHUANDOAN GOIY ------------------- */
+/* ------------------- CHUANDOAN-GOIY ------------------- */
 export const ChuanDoanGoiY = pgTable("chuandoangoiy", {
   chuandoanid: serial("chuandoanid").primaryKey(),
   tinhtrangid: integer("tinhtrangid")

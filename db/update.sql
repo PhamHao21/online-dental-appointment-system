@@ -1,3 +1,0 @@
--- TRUNCATE TABLE PhanHoi, LichHen, LichTrucNhaSi, ChuanDoanGoiY,
--- TinhTrangRang, LoaiRang, BangGia, GoiCombo, DichVu, NhaSi, Users
--- RESTART IDENTITY CASCADE;

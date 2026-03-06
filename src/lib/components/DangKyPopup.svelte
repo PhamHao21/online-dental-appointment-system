@@ -51,14 +51,12 @@
       
       if (res.ok) {
         currentOtp = result.otpForDemo; // Lấy OTP từ API
-        
-        // ========== HIỂN THỊ OTP BẰNG ALERT ==========
-        alert(`🔐 MÃ OTP CỦA BẠN: ${currentOtp}\n\n\n\nVui lòng nhập vào 6 ô bên dưới.`);
+
+        alert(`MÃ OTP CỦA BẠN: ${currentOtp}\n\n\n\nVui lòng nhập vào 6 ô bên dưới.`);
         
         console.log(`OTP cho ${soDT}: ${currentOtp}`);
         otpSent = true;
         
-        // Bắt đầu đếm ngược 60s
         countdown = 60;
         intervalId = setInterval(() => {
           countdown--;
@@ -70,7 +68,7 @@
         errorMessage = result.error || 'Không thể gửi OTP. Vui lòng thử lại.';
       }
     } catch (err) {
-      console.error('❌ Lỗi gửi OTP:', err);
+      console.error('Lỗi gửi OTP:', err);
       errorMessage = 'Lỗi kết nối. Vui lòng thử lại.';
     }
   }
@@ -85,7 +83,6 @@
     errorMessage = '';
     successMessage = '';
     
-    // Validate
     if (!hoTen.trim()) {
       errorMessage = 'Vui lòng nhập họ tên';
       return;
@@ -118,7 +115,6 @@
     }
     
     try {
-      // Bước 1: Verify OTP
       const verifyRes = await fetch('/api/otp/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -131,7 +127,6 @@
         return;
       }
       
-      // Bước 2: Đăng ký user
       const registerRes = await fetch('/api/auth/dangKy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -145,8 +140,8 @@
       const registerResult = await registerRes.json();
       
       if (registerRes.ok) {
-        successMessage = '✅ Đăng ký thành công! Đang chuyển sang đăng nhập...';
-        console.log('✅ Đăng ký OK:', registerResult);
+        successMessage = 'Đăng ký thành công! Đang chuyển sang đăng nhập...';
+        console.log('Đăng ký OK:', registerResult);
         
         setTimeout(() => {
           openModal('login');
@@ -173,7 +168,6 @@
 
     <h2 class="text-2xl font-bold text-center mb-6 text-indigo-400">Đăng Ký</h2>
 
-    <!-- Messages -->
     {#if errorMessage}
       <div class="mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm flex items-start gap-2">
         <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
@@ -189,7 +183,6 @@
     {/if}
 
     <form on:submit={handleSubmit} class="flex flex-col gap-4">
-      <!-- Họ tên -->
       <div>
         <input 
           type="text" 
@@ -200,7 +193,6 @@
         />
       </div>
       
-      <!-- Số điện thoại -->
       <div>
         <input 
           type="tel" 
@@ -211,7 +203,6 @@
         />
       </div>
 
-      <!-- OTP Input -->
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-2">
           Mã OTP <span class="text-red-500">*</span>
@@ -232,7 +223,6 @@
             {/each}
           </div>
           
-          <!-- Nút gửi OTP -->
           <button
             type="button"
             on:click={handleSendOtp}
@@ -242,12 +232,8 @@
             {countdown > 0 ? `${countdown}s` : 'Gửi OTP'}
           </button>
         </div>
-        <p class="text-xs text-indigo-600 mt-1 font-semibold">
-          OTP sẽ hiện bằng alert
-        </p>
       </div>
 
-      <!-- Mật khẩu -->
       <div>
         <input
           type="password"
@@ -259,7 +245,6 @@
         />
       </div>
 
-      <!-- Nút đăng ký -->
       <button 
         type="submit" 
         class="w-full text-white py-3 rounded-lg font-semibold transition btn-dangky hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -269,7 +254,6 @@
       </button>
     </form>
 
-    <!-- Chuyển sang đăng nhập -->
     <p class="text-center text-sm mt-4 text-gray-600">
       Đã có tài khoản?
       <button

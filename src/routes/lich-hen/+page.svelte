@@ -1,4 +1,5 @@
 <script>
+  import BookingPopup from '$lib/components/BookingPopup.svelte';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { modalStore, openModal, closeModal } from '$lib/store';
@@ -9,6 +10,7 @@
   let nhaSiList = [];
   let dichVuList = [];
   let nhaSiDichVuList = [];
+  let bookingSuccess = null;
   
   let form = {
     dichVuId: '',
@@ -100,7 +102,7 @@
     const date = new Date(dateStr + 'T00:00:00');
     const days = ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
     const day = days[date.getDay()];
-    return `${day} ${dateStr.split('-')[2]}/${dateStr.split('-')[1]}`;
+    return `${day} Ngày ${dateStr.split('-')[2]} Tháng ${dateStr.split('-')[1]}`;
   }
 
   function formatTime(isoStr) {
@@ -115,32 +117,43 @@
   }
 
   async function handleConfirm() {
-    if (!selectedSlot || !selectedDichVu || !selectedNhaSi) return;
+  if (!selectedSlot || !selectedDichVu || !selectedNhaSi) return;
 
-    try {
-      const res = await fetch('/api/lich-hen', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: user.userId,
-          nhasiid: selectedNhaSi.nhasiid,
-          dichvuid: selectedDichVu.dichvuid,
-          thoigian: selectedSlot.thoigianstart,
-          trangthai: 'cho_xac_nhan'
-        })
-      });
+  try {
+    const res = await fetch('/api/lich-hen', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: user.userId,
+        nhasiid: selectedNhaSi.nhasiid,
+        dichvuid: selectedDichVu.dichvuid,
+        thoigian: selectedSlot.thoigianstart,
+        trangthai: 'cho_xac_nhan'
+      })
+    });
 
-      if (res.ok) {
-        alert('✅ Đặt lịch thành công!');
-        closeModal();
-      } else {
-        alert('❌ Đặt lịch thất bại');
-      }
-    } catch (err) {
-      console.error('Lỗi:', err);
-      alert('❌ Lỗi kết nối');
+    if (res.ok) {
+      // Đóng modal confirm
+      closeModal();
+      
+      // Lưu thông tin và mở modal success
+      bookingSuccess = {
+        dichvu: selectedDichVu.tendichvu,
+        nhasi: selectedNhaSi.tennhasi,
+        thoigian: selectedSlot.thoigianstart,
+        thoigianstart: selectedSlot.thoigianstart,
+        thoigianend: selectedSlot.thoigianend
+      };
+      
+      openModal('booking_success');
+    } else {
+      alert('❌ Đặt lịch thất bại');
     }
+  } catch (err) {
+    console.error('Lỗi:', err);
+    alert('❌ Lỗi kết nối');
   }
+}
 
   const today = new Date().toISOString().split('T')[0];
 </script>
@@ -338,5 +351,9 @@
         {/if}
       </div>
     </div>
+  {/if}
+  <!-- Popup Success -->
+  {#if $modalStore.active === 'booking_success' && bookingSuccess}
+    <BookingPopup {bookingSuccess} />
   {/if}
 {/if}

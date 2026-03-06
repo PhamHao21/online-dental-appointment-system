@@ -31,7 +31,6 @@
 				console.log('Đăng nhập OK:', data);
 				closeModal();
 
-				// 🔹 Lấy đường dẫn redirect nếu có (được set ở Header khi nhấn vào Đặt lịch)
 				const redirect = sessionStorage.getItem('loginRedirect');
 				if (redirect) {
 					sessionStorage.removeItem('loginRedirect');

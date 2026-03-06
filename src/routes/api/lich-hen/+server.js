@@ -5,9 +5,9 @@ import { eq } from "drizzle-orm";
 
 export async function GET({ locals }) {
   if (!locals.user) {
-    return new Response("Unauthorized", { status: 401 });
+    return new Response("Lỗi xác thực", { status: 401 });
   }
-  console.log("Current user:", locals.user);
+  console.log("User hien tai", locals.user);
 
   let items;
 
@@ -25,13 +25,13 @@ export async function GET({ locals }) {
 
 export async function POST({ request, locals }) {
   if (!locals.user) {
-    return new Response("Unauthorized", { status: 401 });
+    return new Response("Lỗi xác thực", { status: 401 });
   }
   const data = await request.json();
   const result = await db
     .insert(LichHen)
     .values({
-      id: locals.user.id, // <-- dùng id của user đang đăng nhập
+      id: locals.user.id, //dùng id của user đang đăng nhập
       nhasiid: Number(data.nhasiid),
       dichvuid: Number(data.dichvuid),
       thoigian:

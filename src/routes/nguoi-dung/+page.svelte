@@ -83,7 +83,7 @@ $: lichHuy = allLichHen.filter(l => l.trangthai === 'huy');
   <div class="min-h-screen pt-32 px-4 ">
     <div class="max-w-5xl mx-auto">
       
-      <!-- Header User Info -->
+
       <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8 mb-6">
         <div class="flex items-center gap-4">
           <div class="w-20 h-20 rounded-full bg-indigo-400 flex items-center justify-center text-white text-3xl font-bold">
@@ -140,7 +140,7 @@ $: lichHuy = allLichHen.filter(l => l.trangthai === 'huy');
         </div>
 
         <div class="p-6">          
-          <!-- Tab: Thông tin cá nhân -->
+
           {#if activeTab === 'profile'}
             {#if message}
               <div class="mb-4 p-3 bg-green-100 text-green-700 rounded-lg">{message}</div>
@@ -201,7 +201,7 @@ $: lichHuy = allLichHen.filter(l => l.trangthai === 'huy');
               </button>
             {/if}
 
-          <!-- Tab: Chờ xác nhận -->
+
           {:else if activeTab === 'cho'}
             {#if lichHenCho.length === 0}
               <p class="text-gray-600 text-center py-8">Không có lịch hẹn nào đang chờ xác nhận.</p>
@@ -230,7 +230,7 @@ $: lichHuy = allLichHen.filter(l => l.trangthai === 'huy');
               </div>
             {/if}
 
-          <!-- Tab: Đã xác nhận -->
+
           {:else if activeTab === 'daxn'}
             {#if lichHenDaXN.length === 0}
               <p class="text-gray-600 text-center py-8">Không có lịch hẹn nào đã xác nhận.</p>
@@ -259,7 +259,7 @@ $: lichHuy = allLichHen.filter(l => l.trangthai === 'huy');
               </div>
             {/if}
 
-          <!-- Tab: Đã khám -->
+
           {:else if activeTab === 'dakham'}
             {#if lichSuKham.length === 0}
               <p class="text-gray-600 text-center py-8">Bạn chưa có lịch sử khám nào.</p>
@@ -288,7 +288,7 @@ $: lichHuy = allLichHen.filter(l => l.trangthai === 'huy');
               </div>
             {/if}
 
-          <!-- Tab: Đã hủy -->
+
           {:else if activeTab === 'huy'}
             {#if lichHuy.length === 0}
               <p class="text-gray-600 text-center py-8">Không có lịch hẹn nào bị hủy.</p>

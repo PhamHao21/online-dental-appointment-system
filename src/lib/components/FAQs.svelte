@@ -1,5 +1,5 @@
 <script>
-  import { datLich } from '$lib/utils/utils.js'; // ← IMPORT HÀM datLich
+  import { datLich } from '$lib/utils/utils.js'; 
   
   const faqs = [
     {
@@ -74,7 +74,6 @@
           data-sal-delay={index * 50}
           data-sal-duration="600"
           class="bg-white rounded-xl shadow-sm overflow-hidden transition-all hover:shadow-md">
-          <!-- Câu hỏi -->
           <button
             on:click={() => toggleFaq(index)}
             class="w-full text-left p-6 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
